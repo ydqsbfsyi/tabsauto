@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="pageTitle">Tabsauto Sessions</title>
+    <link rel="stylesheet" href="session.css" />
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">TABS AUTO / SESSIONS</p>
+          <h1 data-i18n="pageHeading">Sessions</h1>
+        </div>
+        <p class="total"><strong id="count">0</strong><span data-i18n="recordCount">records</span></p>
+      </header>
+
+      <section class="controls" aria-label="Session controls" data-i18n-aria-label="controlsLabel">
+        <label class="search-box">
+          <span class="search-label" data-i18n="searchLabel">Search</span>
+          <input id="search" type="search" placeholder="Search titles or URLs across sessions" data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
+        </label>
+        <div class="toolbar">
+          <label class="select-visible">
+            <input id="select-visible" type="checkbox" />
+            <span data-i18n="selectVisible">Select visible</span>
+          </label>
+          <span id="selection-count" class="selection-count">None selected</span>
+          <div class="toolbar-actions">
+            <button id="restore" class="button primary" type="button" disabled data-i18n="openAll">Open all</button>
+            <button id="export" class="button" type="button" disabled data-i18n="exportHtml">Export HTML</button>
+            <button id="import" class="button" type="button" data-i18n="importHtml">Import HTML</button>
+            <button id="delete" class="button danger" type="button" disabled data-i18n="deleteSelected">Delete selected</button>
+            <input id="file" type="file" accept=".html,text/html" hidden />
+          </div>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      <p id="empty" class="empty" hidden data-i18n="emptyState">No browsing records yet</p>
+      <p id="no-results" class="empty" hidden data-i18n="noResults">No matching tabs</p>
+      <ol id="session" class="session" aria-live="polite"></ol>
+    </main>
+    <script src="session.js"></script>
+  </body>
+</html>
